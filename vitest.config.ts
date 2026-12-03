@@ -7,9 +7,9 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
   },
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'src'),
-      '@/assets': path.resolve(__dirname, 'assets'),
-    },
+    alias: [
+      { find: '@/assets', replacement: path.resolve(__dirname, 'assets') },
+      { find: '@', replacement: path.resolve(__dirname, 'src') },
+    ],
   },
 });

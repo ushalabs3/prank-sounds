@@ -1,56 +1,36 @@
-# Welcome to your Expo app 👋
+# Prank Sounds — Air Horn & Haircut
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Offline-first, ad-supported Android soundboard MVP built with React Native, Expo SDK 58, TypeScript (strict mode), Expo Router, and `expo-audio`.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **72 bundled offline sounds** (64 core free + 8 optional bonus pack):
+  - **Air Horns** (10), **Haircut / Clipper** (8), **Doorbell / Knock** (10), **Animals** (10), **Funny / Cartoon** (10), **Harmless Spooky** (8), **Misc** (8), plus **8 Bonus Pack** sounds.
+- **Instant playback**: Single active clip at a time, instant replay on tap, always-accessible Stop bar, adjustable in-app volume (independent of system volume), loop toggle, and automatic stop on backgrounding or audio interruption.
+- **Haircut Mode**: Dedicated continuous clipper loop with explicit Start/Stop and opt-in foreground-only haptics (off by default).
+- **Prank Timer**: Selectable 3s, 5s, 10s, 15s, 30s presets or custom bounded duration (1–300s). Fires once while foregrounded; automatically cancels on background/exit.
+- **Discovery, Favorites & Sharing**: Search by name/category, filter by category, persistent favorites in AsyncStorage, and native OS share sheet for local `.mp3` clips via `expo-sharing` (no broad storage or microphone permissions).
+- **Consent-aware Monetization**: `react-native-google-mobile-ads` with Google UMP consent, adaptive banner in browsing-only areas (hidden during playback, timer, detail sheet, haircut mode, and sharing), conservative frequency-capped interstitials, optional rewarded unlock for the 8-sound bonus pack, and a no-op-safe analytics adapter.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Local Setup & Commands
 
 ```bash
-npm run reset-project
+npm install
+npm run validate:assets   # Verify 72 bundled MP3s, manifest, and SHA-256 uniqueness
+npm run typecheck         # TypeScript strict check
+npm run lint              # ESLint (eslint-config-expo)
+npm test                  # Vitest unit tests (catalog, preferences, timer, ad frequency)
+npx expo-doctor           # Expo SDK & dependency health check
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### Android Native Development Build
 
-### Other setup steps
+`react-native-google-mobile-ads` requires a native development build (`expo-dev-client`), not Expo Go.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+cp .env.example .env
+npx expo prebuild --platform android
+npx expo run:android
+```
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+See [docs/RELEASE.md](docs/RELEASE.md), [docs/QA.md](docs/QA.md), [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md), [docs/ASSETS.md](docs/ASSETS.md), and [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
